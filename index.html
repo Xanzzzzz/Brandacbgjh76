@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-logo"></div>
+<header class="header">
+<div class="burger">
+  <a href="#">
+  <i class="fa-solid fa-bars"></i>
+  </a>
+</div>
+    <h1>BRAND APA AJA</h1>
+<div class="cart">
+  <a href="#">
+  <i class="fa-solid fa-cart-shopping"></i>
+  </a>
+</div>
+</header>
+<section class="slider">
+  <div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide"><img src="hoodie.png" alt=""></div>
+    <div class="swiper-slide"><img src="pants.jpg" alt=""></div>
+  </div>
+  <div class="swiper-pagination"></div>
+</div>
+</section>
+<section class="catalog">
+  <div class="catalog-grid">
+
+    <div class="product-card">
+      <a href="#">
+      <div class="product-img">
+        <img src="blackhoodie.png" alt="">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Black hoodie</h3>
+        <p class="product-price">Rp 149.000</p>
+      </div>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="#">
+      <div class="product-img">
+        <img src="whitesweetpant.png" alt="">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">white sweet pants</h3>
+        <p class="product-price">Rp 149.000</p>
+      </div>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="#">
+      <div class="product-img">
+        <img src="blackhoodie.png" alt="">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Black hoodie</h3>
+        <p class="product-price">Rp 149.000</p>
+      </div>
+      </a>
+    </div>
+
+    <div class="product-card">
+      <a href="#">
+      <div class="product-img">
+        <img src="whitesweetpant.png" alt="">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">white sweet pants</h3>
+        <p class="product-price">Rp 149.000</p>
+      </div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="gallery">
+  <h2 class="section-title">Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="hoodie.png" alt="Gallery Image 1">
+    </div>
+    <div class="gallery-item">
+      <img src="pants.jpg" alt="Gallery Image 2">
+    </div>
+    <div class="gallery-item">
+      <img src="hoodie.png" alt="Gallery Image 3">
+    </div>
+    <div class="gallery-item">
+      <img src="pants.jpg" alt="Gallery Image 4">
+    </div>
+    <!-- tambah item lain sesuai kebutuhan -->
+  </div>
+</section>
+<section class="info-section">
+  <div class="info-box">
+    <h3>Premium Quality</h3>
+    <p>All our products are crafted from high-quality materials for comfort and durability.</p>
+  </div>
+  <div class="info-box">
+    <h3>Fast Shipping</h3>
+    <p>Quick delivery so you can enjoy your order as soon as possible.</p>
+  </div>
+  <div class="info-box">
+    <h3>Easy Returns</h3>
+    <p>Hassle-free returns within 14 days of purchase.</p>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <h2>MyStore</h2>
+    </div>
+    <div class="footer-links">
+      <a href="#">Shop</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 brand gua. All rights reserved.
+  </div>
+</footer>
+  <script src="main.js"></script>
+  <script>
+  const swiper = new Swiper(".mySwiper", {
+  loop: true,
+  speed: 700,
+
+  autoplay: {
+    delay: 4000,
+    disableOnInteraction: false,
+  },
+
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+  },
+
+  grabCursor: true,
+});
+</script>
+<script>
+const bg = document.querySelector('.bg-logo');
+
+const rows = 6;      // jumlah baris
+const cols = 6;      // jumlah kolom
+const cellWidth = 100 / cols;  // lebar tiap cell dalam %
+const cellHeight = 100 / rows; // tinggi tiap cell dalam %
+
+for(let r=0; r<rows; r++){
+  for(let c=0; c<cols; c++){
+    const logo = document.createElement('span');
+
+    // Ukuran random 60–120px
+    const size = Math.random() * 70 + 70;
+    logo.style.width = size + 'px';
+    logo.style.height = size + 'px';
+
+    // Posisi logo di tengah cell
+    const left = c * cellWidth + cellWidth/2;
+    const top = r * cellHeight + cellHeight/2;
+
+    // Shift random sedikit supaya ga terlalu kaku (opsional)
+    const shiftX = (Math.random()-0.5) * cellWidth * 0.4; // max ±20% cellWidth
+    const shiftY = (Math.random()-0.5) * cellHeight * 0.4;
+
+    logo.style.left = `calc(${left}% + ${shiftX}%)`;
+    logo.style.top  = `calc(${top}% + ${shiftY}%)`;
+
+    // Rotasi random 0–360 deg
+    logo.style.transform = `translate(-50%, -50%) rotate(${Math.random()*360}deg)`;
+
+    bg.appendChild(logo);
+  }
+}
+</script>
+</body>
+</html>
